@@ -38,5 +38,6 @@ public class Estoque {
         System.out.println("Preço: " + produtos.getPreco());
         System.out.println("Quantidade: " + quantidade);
         System.out.println("ID do Fornecedor: " + id_fornecedor);
+        System.out.println("--------------------------" + "\n");
     }
 }

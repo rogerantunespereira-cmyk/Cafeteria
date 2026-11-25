@@ -37,5 +37,6 @@ public class Motoboy {
         System.out.println("Nome: " + nome);
         System.out.println("Telefone: " + telefone);
         System.out.println("ID: " + id);
+        System.out.println("--------------------------" + "\n");
     }
 }

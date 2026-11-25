@@ -26,5 +26,6 @@ public class Mesas {
     public void exibirMesa() {
         System.out.println("Número da Mesa: " + numero);
         System.out.println("Disponível: " + (disponivel ? "Sim" : "Não"));
+        System.out.println("--------------------------" + "\n");
     }
 }

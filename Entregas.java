@@ -51,6 +51,7 @@ public class Entregas {
         System.out.println("Produto: " + produtos.getNome());
         System.out.println("Preço: " + produtos.getPreco());
         System.out.println("Quantidade: " + produtos.getQuantidade());
-        System.out.println("Motoboy: " + motoboy);
+        System.out.println("Motoboy: " + motoboy.getNome());
+        System.out.println("--------------------------" + "\n");
     }
 }

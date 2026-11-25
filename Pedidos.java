@@ -30,5 +30,6 @@ public class Pedidos {
         System.out.println("Produto: " + produtos.getNome());
         System.out.println("Preço: " + produtos.getPreco());
         System.out.println("Quantidade: " + produtos.getQuantidade());
+        System.out.println("--------------------------" + "\n");
     }
 }

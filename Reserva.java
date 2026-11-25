@@ -1,4 +1,4 @@
-public class Reserva extends Cliente {
+public class Reserva {
     private Mesas mesas; 
     private Cliente cliente;
     private int numero_mesas;
@@ -9,22 +9,35 @@ public class Reserva extends Cliente {
         this.numero_mesas = numero_mesas;
     }
 
-    public void exibirMesas(){
-        System.out.println("aqui ta as mesas no bglh " + mesas);
-        System.out.println("fbaughqaig " + cliente);
-        System.out.println("jiajfoa " + numero_mesas);
+    public void exibirReservas() {
+        System.out.println("Número da Mesa: " + mesas.getNumero());
+        System.out.println("Disponível: " + (mesas.isDisponivel() ? "Sim" : "Não"));
+        System.out.println("Cliente: " + cliente.getNome());
+        System.out.println("--------------------------" + "\n");
     }
 
-    public getMesas(){
+    public Mesas getMesas() {
         return mesas;
     }
 
-    public getCliente(){
+    public Cliente getCliente() {
         return cliente;
     }
     
-    public getNumeroMesas(){
+    public int getNumeroMesas() {
         return numero_mesas;
+    }
+
+    public void setMesas(Mesas mesas) {
+        this.mesas = mesas;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public void setNumeroMesas(int numero_mesas) {
+        this.numero_mesas = numero_mesas;
     }
 }
 

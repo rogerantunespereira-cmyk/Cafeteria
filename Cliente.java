@@ -38,5 +38,6 @@ public class Cliente {
         System.out.println("Nome: " + nome);
         System.out.println("Email: " + email);
         System.out.println("Endereço: " + endereco);
+        System.out.println("-------------------------" + "\n");
     }
 }
