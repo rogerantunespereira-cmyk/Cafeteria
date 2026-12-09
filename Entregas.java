@@ -4,8 +4,13 @@ public class Entregas {
     private Pedidos pedidos;
     private Motoboy motoboy;
 
+    public Entregas(Cliente cliente, Produtos produtos, Pedidos pedidos, Motoboy motoboy)
+            throws MotoboyOcupadoException {
+        if (motoboy == null) {
+            throw new IllegalArgumentException("É necessário informar um motoboy.");
+        }
 
-    public Entregas(Cliente cliente, Produtos produtos, Pedidos pedidos, Motoboy motoboy) {
+        motoboy.ocuparEntrega();
         this.cliente = cliente;
         this.produtos = produtos;
         this.pedidos = pedidos;
@@ -42,7 +47,11 @@ public class Entregas {
 
     public void setMotoboy(Motoboy motoboy) {
         this.motoboy = motoboy;
-    }   
+    }
+
+    public void finalizarEntrega() {
+        motoboy.finalizarEntrega();
+    }
 
     public void exibirEntrega() {
         System.out.println("Cliente: " + cliente.getNome());

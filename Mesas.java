@@ -23,9 +23,22 @@ public class Mesas {
         this.disponivel = disponivel;
     }
 
+    public static Mesas reservarMesa(Mesas[] mesas) throws MesasOcupadasException {
+        for (Mesas mesa : mesas) {
+            if (mesa.isDisponivel()) {
+                mesa.setDisponivel(false);
+                return mesa;
+            }
+        }
+
+        throw new MesasOcupadasException("Todas as mesas estão ocupadas.");
+    }
+
     public void exibirMesa() {
         System.out.println("Número da Mesa: " + numero);
         System.out.println("Disponível: " + (disponivel ? "Sim" : "Não"));
         System.out.println("--------------------------" + "\n");
     }
+
+    
 }

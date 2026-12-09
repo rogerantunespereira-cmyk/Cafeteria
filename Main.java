@@ -28,6 +28,25 @@ public class Main {
         Mesas mesa5 = new Mesas(5, true);
         Mesas mesa6 = new Mesas(6, true);
 
+        Mesas[] mesas = { mesa1, mesa2, mesa3, mesa4, mesa5, mesa6 };
+
+        try {
+            Mesas mesaReservada1 = Mesas.reservarMesa(mesas);
+            Mesas mesaReservada2 = Mesas.reservarMesa(mesas);
+            Mesas mesaReservada3 = Mesas.reservarMesa(mesas);
+            Mesas mesaReservada4 = Mesas.reservarMesa(mesas);
+
+            System.out.println("Mesas reservadas: "
+                + mesaReservada1.getNumero() + ", "
+                + mesaReservada2.getNumero() + ", "
+                + mesaReservada3.getNumero() + ", "
+                + mesaReservada4.getNumero());
+
+            Mesas.reservarMesa(mesas);
+        } catch (MesasOcupadasException erro) {
+            System.out.println("Erro: " + erro.getMessage());
+        }
+
         Reserva reserva1 = new Reserva(mesa2, cliente1, 1);
         Reserva reserva2 = new Reserva(mesa4, cliente2, 2);
 
@@ -56,9 +75,26 @@ public class Main {
         Motoboy motoboy2 = new Motoboy("Fernanda", "987654321", 02);
         Motoboy motoboy3 = new Motoboy("Rafael", "456789123", 03);
 
-        Entregas entrega1 = new Entregas(cliente1, produto8, pedido1, motoboy1);
-        Entregas entrega2 = new Entregas(cliente2, produto12, pedido2, motoboy2);
-        Entregas entrega3 = new Entregas(cliente3, produto10, pedido3, motoboy3);
+        Entregas entrega1 = null;
+        Entregas entrega2 = null;
+        Entregas entrega3 = null;
+
+        try {
+            entrega1 = new Entregas(cliente1, produto8, pedido1, motoboy1);
+            entrega2 = new Entregas(cliente2, produto12, pedido2, motoboy2);
+            entrega3 = new Entregas(cliente3, produto10, pedido3, motoboy3);
+        } catch (MotoboyOcupadoException erro) {
+            System.out.println("Erro: " + erro.getMessage());
+        }
+
+        Entregas entregaOcupada = null;
+
+        try {
+            entregaOcupada = new Entregas(cliente4, produto11, pedido4, motoboy1);
+            entregaOcupada.exibirEntrega();
+        } catch (MotoboyOcupadoException erro) {
+            System.out.println("Erro: " + erro.getMessage());
+        }
 
 
         System.out.println("======== CLIENTES ========" + "\n");

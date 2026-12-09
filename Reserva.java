@@ -6,7 +6,7 @@ public class Reserva {
     public Reserva(Mesas mesas, Cliente cliente, int numero_mesa) {
         this.mesas = mesas;
         this.cliente = cliente;
-        this.numero_mesas = numero_mesas;
+        this.numero_mesas = numero_mesa;
     }
 
     public void exibirReservas() {
